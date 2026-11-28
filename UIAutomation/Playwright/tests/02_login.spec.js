@@ -2,7 +2,7 @@ const {test, expect } = require('@playwright/test');
 const {HomePage } = require('../pages/HomePage');
 const {LoginPage } = require('../pages/LoginPage');
 
-test('TC_UI_002 - Login modal opens successfully', async ({ page }) => {
+test('TC_UI_004 - Login modal opens successfully', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
@@ -14,7 +14,7 @@ test('TC_UI_002 - Login modal opens successfully', async ({ page }) => {
 
 });
 
-test('TC_UI_003 - Login with valid credentials', async ({ page }) => {
+test('TC_UI_005 - Login with valid credentials', async ({ page }) => {
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
 
@@ -27,7 +27,7 @@ test('TC_UI_003 - Login with valid credentials', async ({ page }) => {
 
     });
 
-    test('TC_UI_004 - Login with invalid credentials', async ({ page }) => {
+    test('TC_UI_006 - Login with invalid credentials', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
@@ -46,7 +46,7 @@ test('TC_UI_003 - Login with valid credentials', async ({ page }) => {
 
 });
 
-test('TC_UI_005 - Login with empty credentials', async ({ page }) => {
+test('TC_UI_007 - Login with empty credentials', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);
@@ -62,7 +62,7 @@ test('TC_UI_005 - Login with empty credentials', async ({ page }) => {
     await loginPage.login('', '');
 });
 
-test('TC_UI_006 - Verify logout functionality', async ({ page }) => {
+test('TC_UI_008 - Verify logout functionality', async ({ page }) => {
 
    const homePage = new HomePage(page);
     const loginPage = new LoginPage(page);

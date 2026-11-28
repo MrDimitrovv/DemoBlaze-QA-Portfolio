@@ -2,7 +2,7 @@ const {test, expect } = require('@playwright/test');
 const {HomePage } = require('../pages/HomePage');
 const {SignupPage } = require('../pages/SignupPage');
 
-test('TC_UI_007 - Signup modal opens successfully', async ({ page }) => {
+test('TC_UI_009 - Signup modal opens successfully', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const signupPage = new SignupPage(page);
@@ -14,7 +14,7 @@ test('TC_UI_007 - Signup modal opens successfully', async ({ page }) => {
 
 });
 
-test('TC_UI_008 - Verify signup with valid credentials', async ({ page }) => {
+test('TC_UI_010 - Verify signup with valid credentials', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const signupPage = new SignupPage(page);
@@ -37,7 +37,7 @@ test('TC_UI_008 - Verify signup with valid credentials', async ({ page }) => {
 
 });
 
-test('TC_UI_009 - Verify signup with existing credentials', async ({ page }) => {
+test('TC_UI_011 - Verify signup with existing credentials', async ({ page }) => {
 
     const homePage = new HomePage(page);
     const signupPage = new SignupPage(page);

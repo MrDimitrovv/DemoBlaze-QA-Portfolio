@@ -1,7 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const {HomePage } = require('../pages/HomePage');
 
-test ('TC_UI_010 - Verify product categories are displayed', async ({ page }) => {
+test ('TC_UI_012 - Verify product categories are displayed', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();
@@ -11,7 +11,7 @@ test ('TC_UI_010 - Verify product categories are displayed', async ({ page }) =>
     expect(categories).toEqual(['CATEGORIES', 'Phones', 'Laptops', 'Monitors']);
 });
 
-test ('TC_UI_011 - Verify category selection displays relevant products', async ({ page }) => {
+test ('TC_UI_013 - Verify category selection displays relevant products', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();
@@ -35,7 +35,7 @@ expect(productNames).toEqual(expect.arrayContaining([
 ]));
 });
 
-test ('TC_UI_012 - Verify product details page displays correct information', async ({ page }) => {
+test ('TC_UI_014 - Verify product details page displays correct information', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();
