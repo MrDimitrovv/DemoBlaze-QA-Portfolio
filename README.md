@@ -31,12 +31,9 @@ DemoBlaze-QA-Portfolio/
 │   └── Reports/
 │
 ├── api/
-│   ├── DemoBlaze_API_Collection.json
-│   └── DemoBlaze_Variables.postman_environment.json
 │
 ├── UIAutomation/
 │   ├── Selenium IDE/
-│   │   └── DemoBlaze_PortfolioProject.side
 │   │
 │   └── Playwright/
 │       ├── tests/
@@ -44,7 +41,6 @@ DemoBlaze-QA-Portfolio/
 │       ├── fixtures/
 │       ├── utils/
 │       ├── playwright.config.js
-│       ├── package.json
 │       └── README.md
 │
 ├── APIAutomation/
@@ -74,6 +70,8 @@ Deliverables include:
 * Test Cases
 * Bug Reports
 * Enhancement Requests
+
+Supporting documentation and evidence are available in the docs/ directory.
 
 ---
 
@@ -149,28 +147,57 @@ A total of 21 UI automation scenarios have been recorded.
 
 ### Playwright
 
-The second stage involves rewriting the Selenium IDE scenarios using Playwright and JavaScript, following modern test automation practices.
+The Selenium IDE workflows were further developed into an automated UI testing framework using Playwright and JavaScript.
 
-The Playwright framework currently includes:
+Framework implementation:
+* JavaScript and Playwright Test
+* Page Object Model (POM)
+* Separate test specifications and page object classes
+* Reusable page locators and methods
+* Automated assertions using Playwright's expect
+* Positive and negative test scenarios
 
-JavaScript and Playwright Test
+* Browser dialog handling
 
-Page Object Model (POM)
+Cross-browser execution using Chromium, Firefox, and WebKit
 
-Separate test specifications and page object classes
+Test coverage:
 
-Reusable page locators and methods
+The framework currently contains 20 UI test scenarios covering:
 
-Automated assertions using Playwright's expect
+Homepage loading and navigation
 
-Positive and negative login scenarios
+Contact form submission
 
-Browser dialog handling
+About Us modal
 
-Chromium, Firefox, and WebKit projects configured for cross-browser execution
+User registration
 
-The framework is currently under development, with additional test scenarios and synchronization improvements being implemented.
+User login and logout
 
+Product categories and product details
+
+Adding and removing products from the cart
+
+Cart total calculation
+
+Checkout modal
+
+Successful order placement
+
+Cart state after purchase
+
+Execution results:
+
+20 test scenarios
+
+3 browser engines
+
+60 successful test executions
+
+0 failed tests in the latest full-suite run
+
+The HTML execution report is available under docs/Reports/Playwright-HTML-Report/.
 ---
 
 ## Tools & Technologies
@@ -193,10 +220,9 @@ The framework is currently under development, with additional test scenarios and
 ✅ Manual Testing
 ✅ API Testing (Postman)
 ✅ UI Automation (Selenium IDE)
+✅ UI Automation (Playwright)
 
-🔄 UI Automation (Playwright)
-
-⏳ Performance Testing
+🔄 Performance Testing
 
 ⏳ CI/CD Integration
 
