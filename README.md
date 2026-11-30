@@ -1,237 +1,111 @@
-# DemoBlaze-QA-Portfolio
+# DemoBlaze QA Portfolio
 
-## Overview
+An end-to-end QA portfolio project built around the [DemoBlaze e-commerce application](https://www.demoblaze.com/).
 
-This repository showcases an end-to-end QA project built around the DemoBlaze e-commerce application.
+The repository demonstrates a practical QA workflow: test planning, manual testing, API testing, UI automation, performance testing, and CI/CD integration.
 
-The goal of the project is to demonstrate practical software testing skills across multiple testing layers, including:
+## Project Highlights
 
-* Manual Testing
-* API Testing (Postman)
-* API Automation
-* UI Automation (Selenium IDE)
-* UI Automation (Playwright)
-* Performance Testing (k6 / JMeter)
-* CI/CD Integration (GitHub Actions)
+| Area | Highlights |
+|---|---|
+| Manual testing | Functional, negative, exploratory, usability, and basic security testing |
+| API testing | Postman collection for authentication and cart workflows |
+| UI automation | Selenium IDE recordings and Playwright tests using the Page Object Model |
+| Performance testing | k6 smoke, load, spike, and soak test scripts |
+| CI/CD | GitHub Actions for Playwright and k6 execution |
 
-The project follows a typical QA workflow, beginning with test planning and manual testing, followed by API testing, UI automation, performance testing, and CI/CD integration.
+## Testing Areas
 
----
+| Area | Documentation |
+|---|---|
+| Manual testing | [docs/README.md](docs/README.md) |
+| API testing | [APITesting/README.md](APITesting/README.md) |
+| UI automation | [UIAutomation/README.md](UIAutomation/README.md) |
+| Performance testing | [PerformanceTesting/README.md](PerformanceTesting/README.md) |
+| GitHub Actions | [.github/README.md](.github/README.md) |
 
 ## Project Structure
 
+```text
 DemoBlaze-QA-Portfolio/
-│
-├── README.md
-│
 ├── docs/
 │   ├── TestPlan/
 │   ├── TestCases/
 │   ├── BugReports/
-│   └── Reports/
-│
-├── api/
-│
+│   ├── Reports/
+│   └── Screenshots/
+├── APITesting/
+│   ├── DemoBlaze API Testing.postman_collection.json
+│   ├── DemoBlaze_Variables.postman_environment.json
+│   └── README.md
 ├── UIAutomation/
 │   ├── Selenium IDE/
-│   │
-│   └── Playwright/
-│       ├── tests/
-│       ├── pages/
-│       ├── fixtures/
-│       ├── utils/
-│       ├── playwright.config.js
-│       └── README.md
-│
-├── APIAutomation/
-│   └── CSharp/
-│
-├── performance/
+│   ├── Playwright/
+│   │   ├── pages/
+│   │   ├── tests/
+│   │   ├── playwright.config.js
+│   │   └── package.json
+│   └── README.md
+├── PerformanceTesting/
 │   └── k6/
-│
-└── ci-cd/
-    └── GitHubActions/
----
+│       ├── tests/
+│       └── results/
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml
+│   └── README.md
+└── README.md
+```
 
-## Manual Testing Coverage
+## UI Automation Results
 
-The following modules were manually tested and documented:
+- 20 Playwright test scenarios
+- Chromium, Firefox, and WebKit execution
+- Page Object Model architecture
+- 60 successful cross-browser executions in the latest full-suite run
+- [Playwright HTML report](docs/Reports/Playwright-HTML-Report/index.html)
 
-* User Registration
-* User Login
-* Product Catalog
-* Shopping Cart
-* Checkout Process
-* Order History
-
-Deliverables include:
-
-* Test Plan
-* Test Cases
-* Bug Reports
-* Enhancement Requests
-
-Supporting documentation and evidence are available in the docs/ directory.
-
----
-
-## API Testing (Postman)
-
-A Postman collection was created to validate the main DemoBlaze API workflows.
-
-### Authentication
-
-* Signup with valid credentials
-* Signup with empty fields
-* Login with valid credentials
-* Login with invalid password
-
-### Cart Management
-
-* User validation (`/check`)
-* Add product to cart (`/addtocart`)
-* View cart (`/viewcart`)
-* Delete cart item (`/deleteitem`)
-* Clear cart (`/deletecart`)
-
-### Dynamic Data Handling
-
-The collection uses Postman environment variables to:
-
-* Store authentication tokens
-* Store cart cookie tokens
-* Generate dynamic UUID values for cart items
-* Reuse product identifiers across requests
-
----
-
-## API Testing Challenges & Lessons Learned
-
-During API testing, several issues were investigated and resolved:
-
-* Compared browser network requests with Postman requests to identify request differences.
-* Resolved `415 Unsupported Media Type` errors caused by incorrect Content-Type configuration.
-* Investigated DemoBlaze's `/check` endpoint and identified its role in generating cart cookie tokens.
-* Implemented dynamic UUID generation for cart item creation.
-* Resolved JSON variable substitution issues caused by quotation marks being stored inside Postman variables.
-* Extracted cart item IDs dynamically from the View Cart response to avoid hardcoded delete requests.
-* Observed non-standard REST API design patterns such as:
-
-  * POST used for cart retrieval (`/viewcart`)
-  * POST used for item deletion (`/deleteitem`)
-
-These findings were documented as part of the learning process and troubleshooting workflow.
-
----
-
-## UI Automation
-
-UI automation is being implemented in two stages.
-
-### Selenium IDE
-
-The first stage focuses on recording and organizing the main user workflows to demonstrate automation fundamentals.
-
-Current Selenium IDE coverage includes:
-
-- User Login
-- User Registration
-- Product Categories
-- Product Details
-- Shopping Cart
-- Checkout
-- Homepage Verification
-- Contact Form
-
-A total of 21 UI automation scenarios have been recorded.
+## Run the Automated Tests
 
 ### Playwright
 
-The Selenium IDE workflows were further developed into an automated UI testing framework using Playwright and JavaScript.
+```powershell
+cd UIAutomation/Playwright
+npm ci
+npx playwright install --with-deps
+npx playwright test --workers=1
+```
 
-Framework implementation:
-* JavaScript and Playwright Test
-* Page Object Model (POM)
-* Separate test specifications and page object classes
-* Reusable page locators and methods
-* Automated assertions using Playwright's expect
-* Positive and negative test scenarios
+### k6
 
-* Browser dialog handling
+```powershell
+cd PerformanceTesting/k6
+k6 run tests/smokeTest.js
+```
 
-Cross-browser execution using Chromium, Firefox, and WebKit
+Additional k6 test types are documented in [PerformanceTesting/README.md](PerformanceTesting/README.md).
 
-Test coverage:
+## CI/CD
 
-The framework currently contains 20 UI test scenarios covering:
+The GitHub Actions workflow runs automatically for pushes and pull requests to `main`, and can also be started manually.
 
-Homepage loading and navigation
+- Playwright UI tests
+- k6 API smoke test
+- Playwright HTML report uploaded as a workflow artifact
 
-Contact form submission
+See [CI/CD documentation](.github/README.md) for workflow details.
 
-About Us modal
+## Tools and Technologies
 
-User registration
-
-User login and logout
-
-Product categories and product details
-
-Adding and removing products from the cart
-
-Cart total calculation
-
-Checkout modal
-
-Successful order placement
-
-Cart state after purchase
-
-Execution results:
-
-20 test scenarios
-
-3 browser engines
-
-60 successful test executions
-
-0 failed tests in the latest full-suite run
-
-The HTML execution report is available under docs/Reports/Playwright-HTML-Report/.
----
-
-## Tools & Technologies
-
-* Postman
-* C# / RestSharp / NUnit
-* Selenium IDE
-* Playwright / JavaScript
-* Git & GitHub
-* GitHub Actions (planned)
-* JMeter / k6 (planned)
-* Jira / Excel / Word
-* Chrome DevTools
-
----
-
-## Current Status
-
-✅ Test Planning
-✅ Manual Testing
-✅ API Testing (Postman)
-✅ UI Automation (Selenium IDE)
-✅ UI Automation (Playwright)
-
-🔄 Performance Testing
-
-⏳ CI/CD Integration
-
---- 
+- Postman
+- Selenium IDE
+- Playwright and JavaScript
+- k6
+- Git and GitHub
+- GitHub Actions and YAML
+- Microsoft Excel and Word
+- Chrome and Brave DevTools
 
 ## About This Project
 
-This project was developed as part of my transition from hospitality management to software quality assurance.
-
-While working full-time as an Assistant Bar Manager at Hotel Saratz in Switzerland and simultaneously completing QA and Test Automation training through SoftUni, I dedicated my personal time to building a practical end-to-end QA portfolio project.
-
-The goal was not only to learn testing concepts, but to apply them in a realistic workflow covering manual testing, API testing, automation, performance testing, defect reporting, and CI/CD practices.
+This project was developed as part of my transition from hospitality management to software quality assurance. It demonstrates how test planning, manual testing, API testing, automation, performance testing, documentation, and CI/CD can be used together in a realistic QA workflow.
