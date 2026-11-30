@@ -1,0 +1,64 @@
+
+name: QA Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  playwright-tests:
+    name: Playwright UI Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: UIAutomation/Playwright/package-lock.json
+
+      - name: Install dependencies
+        working-directory: UIAutomation/Playwright
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: UIAutomation/Playwright
+        run: npx playwright install --with-deps
+
+      - name: Run Playwright tests
+        working-directory: UIAutomation/Playwright
+        run: npx playwright test --workers=1
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-html-report
+          path: UIAutomation/Playwright/playwright-report/
+          retention-days: 30
+
+  k6-smoke-test:
+    name: k6 API Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '2.4.0'
+
+      - name: Run k6 smoke test
+        working-directory: PerformanceTesting/k6
+        run: k6 run tests/smokeTest.js
