@@ -1,7 +1,7 @@
 const {test, expect} = require('@playwright/test');
 const {HomePage } = require('../pages/HomePage');
 
-test ('TC_UI_015 - Verify adding product to cart', async ({ page }) => {
+test('TC_UI_015 - Verify adding product to cart', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();
@@ -26,7 +26,7 @@ test ('TC_UI_015 - Verify adding product to cart', async ({ page }) => {
     expect(cartProductPrice).toBe('790');
 });
 
-test ('TC_UI_016 - Verify removing product from cart', async ({ page }) => {
+test('TC_UI_016 - Verify removing product from cart', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();
@@ -49,7 +49,7 @@ test ('TC_UI_016 - Verify removing product from cart', async ({ page }) => {
 
 });
 
-test ('TC_UI_017 - Verify cart total price calculation', async ({ page }) => {
+test('TC_UI_017 - Verify cart total price calculation', async ({ page }) => {
 
     const homePage = new HomePage(page);
     await homePage.navigate();

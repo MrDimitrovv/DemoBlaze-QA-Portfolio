@@ -12,7 +12,7 @@ test('TC_UI_001 - Verify homepage loads successfully', async ({ page }) => {
     await expect(page.locator('#cartur')).toBeVisible();
 });
 
-test ('TC_UI_002 - Verify contact form submission', async ({ page }) => {
+test('TC_UI_002 - Verify contact form submission', async ({ page }) => {
 
     await page.goto('https://www.demoblaze.com/');
     await page.getByRole('link', { name: 'Contact' }).click();
@@ -30,7 +30,7 @@ test ('TC_UI_002 - Verify contact form submission', async ({ page }) => {
     await page.getByRole('button', { name: 'Send message' }).click();
 });
 
-test ('TC_UI_003 - Verify About Us modal opens successfully', async ({ page }) => {
+test('TC_UI_003 - Verify About Us modal opens successfully', async ({ page }) => {
 
     await page.goto('https://www.demoblaze.com/');
     await page.getByRole('link', { name: 'About us' }).click();

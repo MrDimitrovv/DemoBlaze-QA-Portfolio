@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --workers=1",
+    "test:chromium": "playwright test --project=chromium --workers=1",
+    "test:firefox": "playwright test --project=firefox --workers=1",
+    "test:webkit": "playwright test --project=webkit --workers=1"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -45,7 +45,7 @@ test('TC_UI_019 - Verify order can be placed with valid details', async ({ page 
     await page.getByRole('button', { name: 'Purchase' }).click();
 });
 
-test ('TC_UI_020 - Verify cart is empty after successful purchase', async ({ page }) => {
+test('TC_UI_020 - Verify cart is empty after successful purchase', async ({ page }) => {
     const homePage = new HomePage(page);
     await homePage.navigate();
     await page.getByRole('link', { name: 'Iphone 6 32gb' }).click();

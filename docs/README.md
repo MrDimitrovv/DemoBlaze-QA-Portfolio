@@ -42,7 +42,7 @@ The following modules were tested:
 | Test cases | [TestCases/Test_Cases.xlsx](TestCases/Test_Cases.xlsx) |
 | Bug reports | [BugReports/Bug_Reports.xlsx](BugReports/Bug_Reports.xlsx) |
 | Enhancement requests | [Reports/Enhancement_Requests.xlsx](Reports/Enhancement_Requests.xlsx) |
-| Manual testing summary | [Reports/Manual_Testing_Summary](Reports/Manual_Testing_Summary) |
+| Manual testing summary | [Reports/Manual_Testing_Summary.md](Reports/Manual_Testing_Summary.md) |
 | Screenshots | [Screenshots/](Screenshots/) |
 
 ## Tools
