@@ -4,6 +4,11 @@ import { check } from 'k6';
 export const options = {
     vus: 1,
     iterations: 5,
+
+    thresholds: {
+        checks: ['rate==1'],
+        http_req_failed: ['rate<0.01'],
+    },
 };
 
 export default function () {
